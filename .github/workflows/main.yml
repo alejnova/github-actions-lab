@@ -1,8 +1,13 @@
 name: My First Workflow
-on: [push]
-  jobs:
-    hello-world:
-      runs-on: ubuntu-latest
+on: 
+  push: 
+    branches: [main]
+  pull_request: 
+    branches: [main]
+jobs:
+  hello-world:
+    runs-on: ubuntu-latest
+    
     steps:
       - name: Print message
         run: echo "Hello, GitHub Actions!"
